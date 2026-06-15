@@ -37,7 +37,11 @@ export async function setSessionCookie(token: string) {
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    // Always secure: dashboard is served via HTTPS through Cloudflare Tunnel,
+    // and modern browsers (Chrome 80+, Firefox, Safari) require the Secure
+    // flag on SameSite=Lax cookies when the site is HTTPS. Without it, the
+    // cookie is silently dropped and middleware redirects back to /login.
+    secure: true,
     sameSite: "lax",
     path: "/",
     maxAge: SESSION_DURATION_HOURS * 3600,

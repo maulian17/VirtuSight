@@ -24,8 +24,11 @@ export function LoginForm() {
       setError("Password rejected. Default is abcd1234 unless changed.");
       return;
     }
-    router.replace("/");
-    router.refresh();
+    // Hard reload so the session cookie is guaranteed to be in the request
+    // to /. router.replace + router.refresh can race with browser cookie
+    // storage and the middleware will redirect back to /login if it
+    // doesn't see the cookie.
+    window.location.href = "/";
   }
 
   return (
