@@ -1,0 +1,25 @@
+{
+  "name": "virtusight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-VPS monitoring dashboard",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:dashboard": "npm run dev --workspace=@virtusight/dashboard",
+    "dev:agent": "npm run dev --workspace=@virtusight/agent",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
