@@ -28,30 +28,30 @@ export function NewServerForm() {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-background px-4 py-6 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
-        <div className="mb-8 flex items-center justify-between"><Logo /><Link href="/" className="text-sm text-emerald-300 hover:text-emerald-200">Back</Link></div>
-        <form onSubmit={submit} className="rounded-3xl border border-white/10 bg-zinc-900/70 p-6">
-          <h1 className="text-3xl font-semibold text-white">Add server</h1>
-          <p className="mt-2 text-zinc-400">Create agent ingest token and install command.</p>
+        <div className="mb-8 flex items-center justify-between"><Logo /><Link href="/" className="text-sm text-brand hover:text-brand/80">Back</Link></div>
+        <form onSubmit={submit} className="rounded-2xl border border-[var(--color-border)] bg-surface p-6">
+          <h1 className="text-3xl font-semibold text-primary">Add server</h1>
+          <p className="mt-2 text-secondary">Create agent ingest token and install command.</p>
           <div className="mt-8 grid gap-5">
             <Field label="Name" value={name} onChange={setName} placeholder="shicistudio" required />
             <Field label="Hostname" value={hostname} onChange={setHostname} placeholder="vps.example.com" />
             <Field label="Tags" value={tags} onChange={setTags} placeholder="production, web" />
           </div>
-          {error ? <p className="mt-5 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-red-200">{error}</p> : null}
-          <button className="mt-6 rounded-xl bg-emerald-400 px-5 py-3 font-semibold text-zinc-950 hover:bg-emerald-300">Create server</button>
+          {error ? <p className="mt-5 rounded-xl border border-danger/20 bg-danger/10 px-4 py-3 text-danger">{error}</p> : null}
+          <button className="mt-6 rounded-full bg-brand px-5 py-3 font-semibold text-primary hover:bg-brand/80">Create server</button>
         </form>
-        {result ? <div className="mt-6 rounded-3xl border border-emerald-400/30 bg-emerald-400/10 p-6"><h2 className="text-xl font-semibold text-white">Ingest token</h2><Token value={result.token} /><h3 className="mt-6 text-sm font-medium text-zinc-300">Install command</h3><Token value={result.command} multiline /></div> : null}
+        {result ? <div className="mt-6 rounded-2xl border border-brand/20 bg-brand/5 p-6"><h2 className="text-xl font-semibold text-primary">Ingest token</h2><Token value={result.token} /><h3 className="mt-6 text-sm font-medium text-secondary">Install command</h3><Token value={result.command} multiline /></div> : null}
       </div>
     </main>
   );
 }
 
 function Field({ label, value, onChange, placeholder, required }: { label: string; value: string; onChange: (v: string) => void; placeholder: string; required?: boolean }) {
-  return <label className="block text-sm font-medium text-zinc-300">{label}<input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} required={required} className="mt-2 w-full rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none focus:border-emerald-400" /></label>;
+  return <label className="block text-sm font-medium text-secondary">{label}<input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} required={required} className="mt-2 w-full rounded-2xl border border-[var(--color-border)] bg-surface px-4 py-3 text-primary outline-none ring-brand/30 focus:border-brand focus:ring-4" /></label>;
 }
 
 function Token({ value, multiline }: { value: string; multiline?: boolean }) {
-  return <div className="mt-3 flex gap-3"><code className={`flex-1 overflow-auto rounded-2xl bg-zinc-950 p-4 text-sm text-emerald-200 ${multiline ? "whitespace-pre-wrap" : "whitespace-nowrap"}`}>{value}</code><button onClick={() => navigator.clipboard.writeText(value)} className="h-12 rounded-xl border border-zinc-700 px-4 text-sm font-medium text-zinc-200 hover:bg-zinc-900">Copy</button></div>;
+  return <div className="mt-3 flex gap-3"><code className={`flex-1 overflow-auto rounded-2xl bg-primary/5 p-4 text-sm text-primary ${multiline ? "whitespace-pre-wrap" : "whitespace-nowrap"}`}>{value}</code><button onClick={() => navigator.clipboard.writeText(value)} className="h-12 rounded-full border border-[var(--color-border)] px-4 text-sm font-medium text-secondary hover:text-primary">Copy</button></div>;
 }

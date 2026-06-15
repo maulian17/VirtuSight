@@ -32,21 +32,21 @@ export function DashboardClient() {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-background px-4 py-6 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <header className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <header className="sticky top-0 z-10 -mx-4 flex flex-col gap-4 border-b border-[var(--color-border)] bg-background/95 px-4 pb-6 pt-2 backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:px-0">
           <Logo />
           <div className="flex flex-wrap gap-3">
-            <Link href="/settings" className="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-zinc-900">Settings</Link>
-            <Link href="/servers/new" className="rounded-xl bg-emerald-400 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-emerald-300">Add Server</Link>
-            <button onClick={logout} className="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-zinc-900">Logout</button>
+            <Link href="/settings" className="px-2 py-2 text-sm font-medium text-secondary hover:text-primary">Settings</Link>
+            <Link href="/servers/new" className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-primary hover:bg-brand/80">Add Server</Link>
+            <button onClick={logout} className="px-2 py-2 text-sm font-medium text-secondary hover:text-primary">Logout</button>
           </div>
         </header>
         <section className="py-8">
-          <p className="text-sm uppercase tracking-[0.3em] text-emerald-300">Overview</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Real-time monitoring of {servers.length} servers</h1>
+          <p className="text-sm uppercase tracking-[0.3em] text-brand">Overview</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Real-time monitoring of {servers.length} servers</h1>
         </section>
-        {loading ? <p className="text-zinc-400">Loading servers...</p> : servers.length === 0 ? <EmptyState /> : <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">{servers.map((server) => <ServerCard key={server.id} server={server} />)}</div>}
+        {loading ? <p className="text-secondary">Loading servers...</p> : servers.length === 0 ? <EmptyState /> : <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">{servers.map((server) => <ServerCard key={server.id} server={server} />)}</div>}
       </div>
     </main>
   );
@@ -54,10 +54,10 @@ export function DashboardClient() {
 
 function EmptyState() {
   return (
-    <div className="rounded-3xl border border-dashed border-zinc-700 bg-zinc-900/50 p-10 text-center">
-      <h2 className="text-2xl font-semibold text-white">No servers yet</h2>
-      <p className="mt-2 text-zinc-400">Register first VPS and agent token appears here.</p>
-      <Link href="/servers/new" className="mt-6 inline-flex rounded-xl bg-emerald-400 px-5 py-3 font-semibold text-zinc-950 hover:bg-emerald-300">Add Server</Link>
+    <div className="rounded-3xl border border-dashed border-brand/30 bg-brand/5 p-10 text-center">
+      <h2 className="text-2xl font-semibold text-primary">No servers yet</h2>
+      <p className="mt-2 text-secondary">Register first VPS and agent token appears here.</p>
+      <Link href="/servers/new" className="mt-6 inline-flex rounded-full bg-brand px-5 py-3 font-semibold text-primary hover:bg-brand/80">Add Server</Link>
     </div>
   );
 }
@@ -66,11 +66,11 @@ function ServerCard({ server }: { server: ServerSummary }) {
   const ramTotal = server.totalMemory ? formatBytes(server.totalMemory) : undefined;
   const diskTotal = server.totalDisk ? formatBytes(server.totalDisk) : undefined;
   return (
-    <Link href={`/servers/${server.id}`} className="group rounded-3xl border border-white/10 bg-zinc-900/70 p-5 shadow-xl shadow-black/20 transition hover:-translate-y-0.5 hover:border-emerald-400/40 hover:bg-zinc-900">
+    <Link href={`/servers/${server.id}`} className="group rounded-2xl border border-[var(--color-border)] bg-surface p-5 transition hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[var(--shadow-level-1)]">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold text-white group-hover:text-emerald-200">{server.name}</h2>
-          <p className="mt-1 text-sm text-zinc-500">Last seen {timeAgo(server.lastSeen)}</p>
+          <h2 className="text-xl font-semibold text-primary group-hover:text-brand">{server.name}</h2>
+          <p className="mt-1 text-sm text-muted">Last seen {timeAgo(server.lastSeen)}</p>
         </div>
         <span className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium ${statusStyle(server.status)}`}><span className="h-2 w-2 rounded-full bg-current" />{server.status}</span>
       </div>
@@ -79,7 +79,7 @@ function ServerCard({ server }: { server: ServerSummary }) {
         <Progress label="RAM" value={server.latest?.ram ?? 0} detail={ramTotal} />
         <Progress label="Disk" value={server.latest?.disk ?? 0} detail={diskTotal} />
       </div>
-      <div className="mt-6 flex flex-wrap gap-2 text-xs text-zinc-500">
+      <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted">
         <span>{server.os || "Unknown OS"}</span>
         <span>·</span>
         <span>{server.cpuCores || "?"} cores</span>
