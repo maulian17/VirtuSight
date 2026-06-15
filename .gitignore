@@ -62,3 +62,9 @@ next-env.d.ts
 
 # Local dev artifacts
 *.local
+
+# env files
+.env
+.env.local
+.env.*.local
+
